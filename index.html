@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brainly Game</title>
+    <link rel="icon" href="new resources/brain.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Righteous&family=Rowdies:wght@300;400;700&family=Saira:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: radial-gradient(
+          circle at top left,
+          #f8f9fa,
+          #e3f2fd,
+          #bbdefb
+        );
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      a {
+        text-decoration: none;
+        transition: transform 0.3s ease-in;
+      }
+      a:hover {
+        transform: scale3d(1.1, 1.1, 1);
+      }
+      #container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 25px;
+        background: linear-gradient(135deg, #ffffff, #f0f4f9);
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .logo-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: bold;
+        color: purple;
+        opacity: 0.7;
+        font-family: "Rowdies", sans-serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .header,
+      .footer {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        padding: 10px 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s, background 0.3s;
+        background: linear-gradient(135deg, #6dd5ed, #9321b0fd);
+        color: white;
+        font-family: "Saira", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-variation-settings: "wdth" 100;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+        background: linear-gradient(135deg, #2193b0, #6dd5ed);
+        color: cyan;
+      }
+
+      .footer div {
+        padding: 8px 16px;
+        border-radius: 10px;
+        background: #f0f4f7;
+        font-weight: bold;
+        transition: transform 0.3s, background 0.3s;
+        font-family: "Righteous", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        color: #222222;
+      }
+
+      .footer div:hover {
+        transform: scale(1.1);
+        background: #d0d9e6;
+        cursor: pointer;
+      }
+
+      #memorycard {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        grid-template-rows: repeat(4, 100px);
+        gap: 15px;
+        padding: 15px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+        box-shadow: inset 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .card {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        border-radius: 15px;
+        font-size: 50px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        color: cadetblue;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .matched {
+        animation: zoomEmoji 0.9s infinite;
+      }
+
+      @keyframes zoomEmoji {
+        0%,
+        100% {
+          font-size: 50px;
+        }
+        50% {
+          font-size: 65px;
+        }
+      }
+
+      #left,
+      #right {
+        position: fixed;
+        top: 50%;
+
+        transform: translateY(-50%);
+        font-size: 100px; /* big emoji */
+        line-height: 1;
+        pointer-events: none;
+        animation: zoomPulse 2s ease-in-out infinite;
+        
+      }
+
+      #left {
+        left: 5%;
+      }
+
+      #right {
+        right: 5%;
+      }
+      /* body left & right zoom */
+      @keyframes zoomPulse {
+        0%,
+        100% {
+          transform: translateY(-50%) scale(1);
+        }
+        50% {
+          transform: translateY(-50%) scale(1.5);
+        }
+      }
+
+      @media (max-width: 768px) {
+        #left,
+        #right {
+          font-size: 4rem;
+        }
+      }
+      @media (max-width: 500px) {
+        #memorycard {
+          grid-template-columns: repeat(4, 70px);
+          grid-template-rows: repeat(4, 70px);
+          gap: 10px;
+          padding: 10px;
+        }
+        .card {
+          width: 70px;
+          height: 70px;
+          font-size: 35px;
+        }
+        .matched {
+          animation: zoomEmojiSmall 0.9s infinite;
+        }
+        @keyframes zoomEmojiSmall {
+          0%,
+          100% {
+            font-size: 35px;
+          }
+          50% {
+            font-size: 50px;
+          }
+        }
+        button {
+          padding: 8px 16px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        #left,
+        #right {
+          font-size: 3rem;
+          left: 3%;
+          right: 3%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="left"></div>
+    <div id="container">
+      <div class="logo-heading">
+        <a href=""
+          ><img src="new resources/brain.png" alt="Logo" class="logo"
+        /></a>
+        <a href=""> <h1>BRAINLY GAME</h1></a>
+      </div>
+      <div class="header" id="header"></div>
+      <div id="memorycard"></div>
+      <div class="footer" id="footer"></div>
+    </div>
+    <div id="right"></div>
+
+    <script>
+      let words = [
+        "🍎",
+        "🐶",
+        "🚗",
+        "🎵",
+        "📚",
+        "🌙",
+        "🏀",
+        "🌸",
+        "🐱",
+        "🍌",
+        "🚀",
+        "🎲",
+        "🎯",
+        "🎁",
+        "🎂",
+        "🍕",
+        "🍩",
+        "🍔",
+        "🍇",
+        "🍓",
+        "🍍",
+        "🥑",
+        "🥕",
+        "🌽",
+        "🌶️",
+        "🍪",
+        "🧁",
+        "🍰",
+        "🧃",
+        "☕️",
+        "🍵",
+        "🧊",
+        "🪁",
+        "🧸",
+        "🧩",
+        "🎮",
+        "🎧",
+        "📷",
+        "🎬",
+        "🎨",
+        "🎹",
+        "🎻",
+        "🎺",
+        "🪗",
+        "🖥️",
+        "💡",
+        "🔑",
+        "🧭",
+        "🪙",
+        "⚽️",
+      ];
+
+      var matrix = [
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, null, null, null],
+        [null, null, null, null],
+      ];
+
+      var header = document.getElementById("header");
+      var footer = document.getElementById("footer");
+      var memorycard = document.getElementById("memorycard");
+
+      var restart = document.createElement("button");
+      restart.innerText = "Reset";
+
+      var start = document.createElement("button");
+      start.innerText = "Start";
+
+      header.append(start, restart);
+
+      var Move = document.createElement("div");
+      Move.innerText = "Moves: 0";
+      Move.setAttribute("id", "Move");
+
+      var Miss = document.createElement("div");
+      Miss.innerText = "Misses: 0";
+      Miss.setAttribute("id", "Miss");
+
+      var match = document.createElement("div");
+      match.innerText = "Matches: 0/8";
+      match.setAttribute("id", "match");
+
+      footer.append(Move, Miss, match);
+
+      var flipped = [];
+      var matchCount = [];
+      var moves = 0;
+      var misses = 0;
+      var matches = 0;
+      var j = 0;
+      for (let i = 0; i < 16; i++) {
+        let cards = document.createElement("div");
+        cards.classList.add("card");
+
+        var cardback = document.createElement("div");
+        cardback.style.display = "none"; // hidden but stores value
+        cards.cardback = cardback;
+
+        var cardfront = document.createElement("div");
+        cardfront.innerText = "?";
+        cards.cardfront = cardfront;
+        cards.appendChild(cardfront);
+
+        memorycard.appendChild(cards);
+
+        var row = Math.floor(i / 4);
+        var col = i % 4;
+        matrix[row][col] = cards;
+
+        cards.onclick = function () {
+          if (this.cardfront.innerText !== "?") {
+            return;
+          }
+          this.style.transform = "rotateY(180deg)";
+          this.cardfront.innerText = this.cardback.innerText;
+          this.cardfront.style.fontSize = "50px";
+          flipped.push({ div: this.cardfront, val: this.cardback.innerText });
+
+          if (flipped.length === 2) {
+            moves++;
+            Move.innerText = "Moves: " + moves;
+
+            if (flipped[0].val === flipped[1].val) {
+              flipped[0].div.classList.add("matched");
+              flipped[1].div.classList.add("matched");
+              matchCount.push(flipped[0]);
+              matchCount.push(flipped[1]);
+
+              matches++;
+              match.innerText = "Matches: " + matches + "/8";
+              if (matchCount.length % 2 == 0) {
+                document.getElementById("left").innerText = matchCount[j].val;
+                document.getElementById("right").innerText = matchCount[j].val;
+                j += 2;
+              }
+
+              flipped = [];
+
+              setTimeout(() => {
+                if (matchCount.length === 16) {
+                  alert("You Won the Match 🎉");
+                }
+              }, 300);
+              setTimeout(() => {
+                if (matchCount.length === 16) {
+                  alert("Play again? click reset to start a new game");
+                }
+              }, 400);
+            } else {
+              setTimeout(() => {
+                flipped[0].div.innerText = "?";
+                flipped[1].div.innerText = "?";
+                flipped[0].div.parentNode.style.transform = "rotateY(0deg)";
+                flipped[1].div.parentNode.style.transform = "rotateY(0deg)";
+                misses++;
+                Miss.innerText = "Misses: " + misses;
+
+                flipped = [];
+              }, 500);
+            }
+          }
+        };
+      }
+
+      function reload() {
+        var selected = words.sort(() => Math.random() - 0.5).slice(0, 8);
+        var pairs = selected.flatMap((e) => [e, e]);
+        var random = pairs.sort(() => Math.random() - 0.5);
+
+        var index = 0;
+        matrix.forEach((row) => {
+          row.forEach((card, i) => {
+            card.cardfront.innerText = "?";
+            card.cardback.innerText = random[index];
+            card.classList.remove("matched");
+            card.style.transform = "rotateY(0deg)";
+            index++;
+          });
+        });
+
+        flipped = [];
+        moves = 0;
+        misses = 0;
+        matches = 0;
+        matchCount = [];
+        j = 0;
+        document.getElementById("Move").innerText = "Moves: " + moves;
+        document.getElementById("Miss").innerText = "Misses: " + misses;
+        document.getElementById("match").innerText =
+          "Matches: " + matches + "/8";
+
+        document.getElementById("left").innerText = "";
+        document.getElementById("right").innerText = "";
+      }
+
+      start.onclick = reload;
+      restart.onclick = reload;
+    </script>
+  </body>
+</html>
