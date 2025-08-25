@@ -428,6 +428,7 @@
           row.forEach((card, i) => {
             card.cardfront.innerText = "?";
             card.cardback.innerText = random[index];
+            card.cardfront.classList.remove("matched");
             card.classList.remove("matched");
             card.style.transform = "rotateY(0deg)";
             index++;
